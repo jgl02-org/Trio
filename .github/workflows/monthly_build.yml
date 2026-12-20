@@ -1,0 +1,21 @@
+name: 5. Monthly Build Trio
+run-name: Monthly Build Trio (${{ github.ref_name }})
+
+# Fork-only workflow (not in nightscout/Trio).
+# Once a month: syncs main with nightscout/Trio, then builds and uploads to TestFlight.
+# Calls "4. Build Trio" with run_type "manual", which always builds.
+on:
+  schedule:
+    - cron: "43 6 8 * *" # 8th of every month at 06:43 UTC (12:43 am Chicago)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/build_trio.yml
+    with:
+      run_type: manual
+    secrets: inherit
